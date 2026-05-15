@@ -84,7 +84,7 @@ export default function DashboardPage() {
               ['Shannon Entropy', 'Measures randomness per channel. Ideal cipher: H → 8.0'],
               ['Histogram Uniformity', 'Flat histogram = good cipher. Clustered = structured data.'],
               ['Pixel Correlation', 'Adjacent pixel correlation in H/V/D directions. Ideal: ≈ 0.'],
-              ['NIST SP 800-22', 'Full 15-test randomness suite on the chaotic sequence.'],
+            
             ].map(([t, d]) => (
               <div key={t} style={{ display: 'flex', gap: 12, padding: '10px 0', borderBottom: '1px solid var(--border)' }}>
                 <span style={{ color: 'var(--cyan)', fontSize: 12, minWidth: 160, fontWeight: 600 }}>{t}</span>
@@ -106,7 +106,7 @@ export default function DashboardPage() {
             {/* Entropy cards */}
             <p className="panel-title" style={{ marginBottom: 12 }}>Information Entropy</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12, marginBottom: 24 }}>
-              {['R', 'G', 'B', 'gray'].map(ch => (
+              {['R', 'G', 'B', ].map(ch => (
                 <MetricCard key={ch} label={`Entropy — ${ch.toUpperCase()}`}
                   value={result.entropy?.[ch]} ideal={8.0} />
               ))}
@@ -155,35 +155,8 @@ export default function DashboardPage() {
               <MetricCard label="Histogram Uniformity Score" value={result.uniformity_score} decimals={4} />
             </div>
 
-            {/* NIST */}
-            {result.nist_results && (
-              <div className="panel">
-                <span className="panel-title">NIST SP 800-22 Test Results</span>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 8, marginTop: 12 }}>
-                  {result.nist_results.map(t => (
-                    <div key={t.test} style={{
-                      display: 'flex', alignItems: 'center', gap: 10,
-                      background: 'var(--bg3)', borderRadius: 6, padding: '8px 12px',
-                      border: `1px solid ${t.pass ? 'var(--green)' : 'var(--red)'}20`,
-                    }}>
-                      {t.pass
-                        ? <CheckCircle2 size={14} color="var(--green)" />
-                        : <XCircle     size={14} color="var(--red)" />}
-                      <span style={{ flex: 1, fontSize: 11, color: 'var(--text-mid)' }}>{t.test}</span>
-                      <span style={{
-                        fontFamily: 'var(--font-mono)', fontSize: 11,
-                        color: t.pass ? 'var(--green)' : 'var(--red)', fontWeight: 700,
-                      }}>
-                        {t.p_value.toFixed(4)}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-                <p style={{ fontSize: 10, color: 'var(--text-dim)', marginTop: 12 }}>
-                  Threshold α = 0.01 — all P-values must exceed this to pass.
-                </p>
-              </div>
-            )}
+    
+    
           </div>
         )}
       </div>

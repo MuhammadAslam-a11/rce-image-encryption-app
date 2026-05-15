@@ -164,44 +164,6 @@ export default function EncryptPage() {
               </p>
             </div>
 
-            {/* Metric cards */}
-            <p className="panel-title" style={{ marginBottom: 12 }}>Security Metrics</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 12, marginBottom: 24 }}>
-              <MetricCard label="Entropy (Cipher)"   value={result.entropy_cipher?.mean}  ideal={IDEAL_ENTROPY} />
-              <MetricCard label="NPCR"               value={result.npcr_uaci?.npcr}       ideal={IDEAL_NPCR} unit="%" />
-              <MetricCard label="UACI"               value={result.npcr_uaci?.uaci}       ideal={IDEAL_UACI}  unit="%" />
-              <MetricCard label="Uniformity Score"   value={result.uniformity_score}      decimals={4} />
-              <MetricCard label="Alpha (control)"    value={result.alpha}                 decimals={4} />
-              <MetricCard label="Processing Time"    value={result.processing_time_ms}    decimals={0} unit="ms" />
-            </div>
-
-            {/* Charts */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, marginBottom: 20 }}>
-              <HistogramChart plain={result.histogram_plain} cipher={result.histogram_cipher} />
-              <CorrelationChart plain={result.correlation_plain} cipher={result.correlation_cipher} />
-            </div>
-
-            {/* Entropy per channel */}
-            {result.entropy_cipher && (
-              <div className="panel" style={{ marginBottom: 20 }}>
-                <span className="panel-title">Per-Channel Entropy</span>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12, marginTop: 4 }}>
-                  {['R', 'G', 'B', 'gray'].map(ch => (
-                    <div key={ch} style={{ textAlign: 'center' }}>
-                      <div style={{ fontSize: 10, color: 'var(--text-dim)', letterSpacing: 1, marginBottom: 4 }}>
-                        CHANNEL {ch.toUpperCase()}
-                      </div>
-                      <div style={{
-                        fontFamily: 'var(--font-head)', fontSize: 20, fontWeight: 800,
-                        color: result.entropy_cipher[ch] > 7.9 ? 'var(--green)' : 'var(--gold)',
-                      }}>
-                        {result.entropy_cipher[ch]?.toFixed(4)}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
         )}
       </div>
